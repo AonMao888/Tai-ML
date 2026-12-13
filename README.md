@@ -59,6 +59,11 @@ Target an enemy and your hero automatically uses basic attacks when in range.
 Clicking the ground clears the current target. Skill buttons in the HUD are
 clickable and show live cooldowns, mana costs, and hover range rings.
 
+On phones, rotate to landscape. The HUD compacts into a single-row skill dock,
+the minimap shrinks, and the hero picker exposes a quick arena-room selector.
+Tap the ground to move and tap skill buttons to cast. The short-landscape layout
+is covered by dedicated media queries for viewports such as 667×375 and 844×390.
+
 Destroy the **Ember Ancestor Shrine** at the enemy base to win. Protect the
 **Dawn Ancestor Shrine** behind you. Keeper shrines and lane minions contest the
 path. Enemy and allied guardian bots will push, use abilities, and retreat home
@@ -75,9 +80,11 @@ Choose a room in the left profile column before entering a match:
 - **Ancient Shan Court** - the original tiered-shrine heritage arena
 - **Lake & Bridge Forest** - misty water, reeds, willows, and an arched bridge
 
-Each room changes the environment, palette, lighting, fog, and decorative set
-dressing. Lane layout, collision, shrines, minions, and hero balance stay
-consistent. The selected room is remembered in `localStorage`.
+Each room changes the environment, palette, lighting, fog, decorative set
+dressing, and the curve of the lane toward the enemy shrine. Minions and guardian
+bots follow that room's waypoint route. Shrine endpoints, collision bounds,
+minion rules, and hero balance stay consistent. The selected room is remembered
+in `localStorage`.
 
 ## Project Structure
 

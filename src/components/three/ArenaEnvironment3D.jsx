@@ -9,6 +9,8 @@ import {
   TEAM_STYLE,
 } from '../../data/arenaConfig';
 import { getArenaTheme } from '../../data/arenaThemes';
+import { getModelUrl } from '../../utils/modelRegistry';
+import { GLBEntity } from './ModelAsset';
 
 const TAU = Math.PI * 2;
 
@@ -285,48 +287,90 @@ function TimberGate({ x, z, team = 'ally', theme }) {
   );
 }
 
-function PathSegment({ from, to, width = 2.2, color = '#645e50' }) {
+function PathSegment({ from, to, width = 2.2, color = '#645e50', y = 0.035 }) {
   const dx = to[0] - from[0];
   const dz = to[1] - from[1];
   const length = Math.hypot(dx, dz);
   const angle = Math.atan2(dx, dz);
   return (
-    <mesh position={[(from[0] + to[0]) / 2, 0.035, (from[1] + to[1]) / 2]} rotation={[0, angle, 0]}>
+    <mesh position={[(from[0] + to[0]) / 2, y, (from[1] + to[1]) / 2]} rotation={[0, angle, 0]}>
       <boxGeometry args={[width, 0.04, length]} />
       <meshStandardMaterial color={color} roughness={0.95} />
     </mesh>
   );
 }
 
+function sampleLanePath(waypoints, count) {
+  const points = waypoints && waypoints.length > 1 ? waypoints : [[0, 29], [0, -29]];
+  const segments = [];
+  let total = 0;
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const from = points[i];
+    const to = points[i + 1];
+    const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+    if (length <= 0.0001) continue;
+    segments.push({ from, to, length, start: total });
+    total += length;
+  }
+  const samples = [];
+  for (let i = 0; i < count; i += 1) {
+    const distanceAlong = (i / Math.max(1, count - 1)) * total;
+    const segment =
+      segments.find((entry) => distanceAlong <= entry.start + entry.length) ||
+      segments[segments.length - 1];
+    if (!segment) continue;
+    const t = Math.min(1, Math.max(0, (distanceAlong - segment.start) / segment.length));
+    const x = segment.from[0] + (segment.to[0] - segment.from[0]) * t;
+    const z = segment.from[1] + (segment.to[1] - segment.from[1]) * t;
+    samples.push({
+      x,
+      z,
+      angle: Math.atan2(segment.to[0] - segment.from[0], segment.to[1] - segment.from[1]),
+    });
+  }
+  return samples;
+}
+
 function StonePath({ theme }) {
+  const lane = useMemo(
+    () => theme.laneWaypoints || [[0, 29], [0, -29]],
+    [theme.laneWaypoints],
+  );
   const stones = useMemo(() => {
-    const list = [];
-    for (let i = 0; i < 62; i += 1) {
-      const z = -31 + (i / 61) * 62;
-      const x = ((i * 37) % 11) / 11 - 0.5;
-      const width = 0.5 + ((i * 17) % 7) / 10;
-      list.push({
-        x: x * (theme.pathWidth - 1.5),
-        z: z + (((i * 13) % 9) / 9 - 0.5) * 0.7,
-        width,
-        depth: 0.45 + ((i * 29) % 8) / 12,
-        rotation: (((i * 19) % 13) / 13 - 0.5) * 0.2,
-      });
-    }
-    return list;
-  }, [theme.pathWidth]);
+    const samples = sampleLanePath(lane, 68);
+    return samples.map((sample, index) => {
+      const offset = (((index * 37) % 11) / 11 - 0.5) * (theme.pathWidth - 1.25);
+      return {
+        x: sample.x + Math.cos(sample.angle) * offset,
+        z: sample.z - Math.sin(sample.angle) * offset,
+        width: 0.5 + ((index * 17) % 7) / 10,
+        depth: 0.45 + ((index * 29) % 8) / 12,
+        rotation: sample.angle + (((index * 19) % 13) / 13 - 0.5) * 0.2,
+      };
+    });
+  }, [lane, theme.pathWidth]);
 
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.018, 0]} receiveShadow>
-        <planeGeometry args={[theme.pathWidth, 69]} />
-        <meshStandardMaterial color={theme.path} roughness={0.98} />
-      </mesh>
-      {[-1, 1].map((side) => (
-        <mesh key={side} position={[(side * theme.pathWidth) / 2, 0.03, 0]}>
-          <boxGeometry args={[0.13, 0.035, 69]} />
-          <meshStandardMaterial color={theme.pathEdge} roughness={0.8} metalness={0.08} />
-        </mesh>
+      {lane.slice(0, -1).map((from, index) => (
+        <PathSegment
+          key={`edge-${index}`}
+          from={from}
+          to={lane[index + 1]}
+          width={theme.pathWidth + 0.26}
+          color={theme.pathEdge}
+          y={0.018}
+        />
+      ))}
+      {lane.slice(0, -1).map((from, index) => (
+        <PathSegment
+          key={`lane-${index}`}
+          from={from}
+          to={lane[index + 1]}
+          width={theme.pathWidth}
+          color={theme.path}
+          y={0.028}
+        />
       ))}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.028, 0]}>
         <circleGeometry args={[9, 48]} />
@@ -1342,6 +1386,32 @@ function ThemeScenery({ theme }) {
   }
 }
 
+function ThemeModels({ theme }) {
+  const placements = theme.modelPlacements || [];
+  return (
+    <group>
+      {placements.map((placement, index) => {
+        const url = getModelUrl(placement.model);
+        if (!url) return null;
+        return (
+          <group
+            key={`${placement.model}-${index}`}
+            position={[placement.x || 0, 0, placement.z || 0]}
+            rotation={[0, placement.rotation || 0, 0]}
+          >
+            <GLBEntity
+              url={url}
+              fallback={null}
+              height={placement.height || 2}
+              animation="Idle"
+            />
+          </group>
+        );
+      })}
+    </group>
+  );
+}
+
 export function GroundTargetRing({ engine }) {
   const group = useRef();
   const outer = useRef();
@@ -1501,6 +1571,7 @@ export default function ArenaEnvironment3D({ engine, onGroundClick, arenaId = 's
       <BasePlaza team="enemy" z={-32} theme={theme} />
       <BorderScenery theme={theme} />
       <ThemeScenery theme={theme} />
+      <ThemeModels theme={theme} />
       <ThemeObstacles theme={theme} />
 
       <DustMotes color={theme.accent2} size={theme.type === 'vastForest' ? 0.13 : 0.1} />

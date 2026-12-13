@@ -241,6 +241,16 @@ export default function HeroSelectModal({
             <em>{hero.title}</em>
           </div>
         </div>
+        <label className="arena-room-quick">
+          <span>ARENA</span>
+          <select value={selectedArena.id} onChange={(event) => chooseArena(event.target.value)}>
+            {ARENA_THEMES.map((room) => (
+              <option key={room.id} value={room.id}>
+                {room.name}
+              </option>
+            ))}
+          </select>
+        </label>
         <div className="showcase-resources">
           <ResourceChip label="RECORD" value={`${matchStats?.wins || 0}W / ${matchStats?.losses || 0}L`} />
           <ResourceChip label="WIN RATE" value={`${winRate}%`} />

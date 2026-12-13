@@ -47,6 +47,9 @@ export const ARENA_THEMES = [
     moon: false,
     baseLightIntensity: 3.5,
     pathWidth: 7.2,
+    laneWaypoints: [
+      [0, 29], [2, 22], [-3, 14], [-2, 6], [0, 0], [3, -8], [1, -16], [-2, -23], [0, -29],
+    ],
     stoneTiles: false,
     border: 'forest',
     structureColor: '#6a5941',
@@ -61,6 +64,13 @@ export const ARENA_THEMES = [
       trunk: '#4d3525',
       kind: 'oak',
     },
+    modelPlacements: [
+      { model: 'tree1.glb', x: -17, z: -10, height: 6, rotation: 0.4 },
+      { model: 'tree2.glb', x: 18, z: 13, height: 5.6, rotation: 2.1 },
+      { model: 'grass.glb', x: 12, z: -5, height: 0.5, rotation: 0.8 },
+      { model: 'camp_fire.glb', x: -12, z: 7, height: 0.8, rotation: 1.2 },
+      { model: 'stone_with_moss.glb', x: 11, z: 19, height: 1.3, rotation: 2.8 },
+    ],
     water: null,
   },
   {
@@ -96,6 +106,9 @@ export const ARENA_THEMES = [
     moon: true,
     baseLightIntensity: 5,
     pathWidth: 6.4,
+    laneWaypoints: [
+      [0, 29], [-4, 23], [-5, 15], [-1, 7], [0, 0], [5, -7], [6, -15], [3, -23], [0, -29],
+    ],
     stoneTiles: false,
     border: 'forest',
     structureColor: '#46513c',
@@ -110,6 +123,13 @@ export const ARENA_THEMES = [
       trunk: '#403024',
       kind: 'oak',
     },
+    modelPlacements: [
+      { model: 'tree2.glb', x: -20, z: -15, height: 7.5, rotation: 0.7 },
+      { model: 'tree1.glb', x: 20, z: 16, height: 6.8, rotation: 2.5 },
+      { model: 'grass_vegitation_mix.glb', x: -15, z: 8, height: 0.7, rotation: 1.1 },
+      { model: 'stone1.glb', x: 14, z: -12, height: 1.4, rotation: 3.2 },
+      { model: 'camp_fire.glb', x: 12, z: -2, height: 0.8, rotation: 0.2 },
+    ],
     water: null,
   },
   {
@@ -145,6 +165,9 @@ export const ARENA_THEMES = [
     moon: false,
     baseLightIntensity: 7,
     pathWidth: 10,
+    laneWaypoints: [
+      [0, 29], [0, 23], [4, 16], [3, 8], [0, 0], [-4, -8], [-3, -16], [0, -23], [0, -29],
+    ],
     stoneTiles: true,
     border: 'city',
     structureColor: '#4f5149',
@@ -159,6 +182,14 @@ export const ARENA_THEMES = [
       trunk: '#4b3527',
       kind: 'oak',
     },
+    modelPlacements: [
+      { model: 'stone_pillar1.glb', x: -12, z: 14, height: 4.2, rotation: 0.5 },
+      { model: 'stone_pillar2.glb', x: 13, z: -14, height: 4.5, rotation: 2.2 },
+      { model: 'stone_altar.glb', x: 14, z: 6, height: 1.6, rotation: 1.4 },
+      { model: 'stone_well_stylized.glb', x: -14, z: -8, height: 2.2, rotation: 0.9 },
+      { model: 'stone1.glb', x: 9, z: -20, height: 1.2, rotation: 2.7 },
+      { model: 'stone2.glb', x: -10, z: 20, height: 1.5, rotation: 1.8 },
+    ],
     water: null,
   },
   {
@@ -194,6 +225,9 @@ export const ARENA_THEMES = [
     moon: false,
     baseLightIntensity: 5,
     pathWidth: 10,
+    laneWaypoints: [
+      [0, 29], [3, 23], [5, 15], [2, 7], [0, 0], [-5, -7], [-6, -15], [-2, -23], [0, -29],
+    ],
     stoneTiles: true,
     border: 'roman',
     structureColor: '#b8a37d',
@@ -208,6 +242,14 @@ export const ARENA_THEMES = [
       trunk: '#4a3928',
       kind: 'cypress',
     },
+    modelPlacements: [
+      { model: 'stone_pillar1.glb', x: -14, z: -8, height: 5, rotation: 0.3 },
+      { model: 'stone_pillar2.glb', x: 14, z: 8, height: 5.3, rotation: 2.4 },
+      { model: 'stone_altar.glb', x: 10, z: 0, height: 1.75, rotation: 1.7 },
+      { model: 'stone1.glb', x: 10, z: 20, height: 1.3, rotation: 0.8 },
+      { model: 'stone2.glb', x: -10, z: -20, height: 1.8, rotation: 3.0 },
+      { model: 'grass.glb', x: 16, z: 0, height: 0.45, rotation: 1.5 },
+    ],
     water: null,
   },
   {
@@ -243,6 +285,9 @@ export const ARENA_THEMES = [
     moon: true,
     baseLightIntensity: 9,
     pathWidth: 8.6,
+    laneWaypoints: [
+      [0, 29], [-3, 22], [-4, 14], [0, 7], [0, 0], [4, -7], [4, -15], [1, -23], [0, -29],
+    ],
     stoneTiles: true,
     border: 'cliffs',
     structureColor: '#6b6558',
@@ -257,6 +302,13 @@ export const ARENA_THEMES = [
       trunk: '#4b3425',
       kind: 'oak',
     },
+    modelPlacements: [
+      { model: 'stone_altar.glb', x: 10, z: 6, height: 1.7, rotation: 0.6 },
+      { model: 'stone_well.glb', x: -11, z: -5, height: 2.4, rotation: 1.9 },
+      { model: 'tree1.glb', x: 16, z: 8, height: 5.2, rotation: 2.7 },
+      { model: 'grass.glb', x: -8, z: 18, height: 0.45, rotation: 0.4 },
+      { model: 'stone_with_moss.glb', x: -16, z: 10, height: 1.5, rotation: 1.3 },
+    ],
     water: null,
   },
   {
@@ -292,6 +344,9 @@ export const ARENA_THEMES = [
     moon: true,
     baseLightIntensity: 6,
     pathWidth: 7.8,
+    laneWaypoints: [
+      [0, 29], [4, 23], [5, 15], [2, 8], [0, 0], [-6, -7], [-5, -15], [-2, -23], [0, -29],
+    ],
     stoneTiles: true,
     border: 'lake',
     structureColor: '#5f5542',
@@ -306,6 +361,14 @@ export const ARENA_THEMES = [
       trunk: '#473729',
       kind: 'willow',
     },
+    modelPlacements: [
+      { model: 'tree2.glb', x: -12, z: -14, height: 6.5, rotation: 1.0 },
+      { model: 'grass_vegitation_mix.glb', x: 12, z: 10, height: 0.75, rotation: 2.2 },
+      { model: 'stone_well_stylized.glb', x: 12, z: -8, height: 2.3, rotation: 0.5 },
+      { model: 'stone_with_moss.glb', x: -12, z: 8, height: 1.4, rotation: 1.8 },
+      { model: 'camp_fire.glb', x: -10, z: -18, height: 0.8, rotation: 0.9 },
+      { model: 'grass.glb', x: 12, z: 20, height: 0.45, rotation: 2.9 },
+    ],
     water: {
       color: '#24565b',
       emissive: '#0c2c31',

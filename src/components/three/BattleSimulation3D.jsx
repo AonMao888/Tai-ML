@@ -11,6 +11,7 @@ import { Billboard } from '@react-three/drei';
 import * as THREE from 'three';
 import { BattleEngine } from '../../game/battleEngine';
 import { CAMERA_RULES, TEAM_STYLE } from '../../data/arenaConfig';
+import { getArenaTheme } from '../../data/arenaThemes';
 import { soundEffects } from '../../utils/soundEffects';
 import ArenaEnvironment3D from './ArenaEnvironment3D';
 import { HeroModel, MinionModel, ShrineModel } from './ModelAsset';
@@ -432,6 +433,7 @@ export default function BattleSimulation3D({
         playerHeroId: hero.id,
         onMatchEnd: (result) => onMatchEndRef.current?.(result),
         settings: settingsRef.current,
+        laneWaypoints: getArenaTheme(arenaId).laneWaypoints,
       }),
   );
 

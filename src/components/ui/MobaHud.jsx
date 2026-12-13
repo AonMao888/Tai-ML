@@ -88,9 +88,15 @@ function FloatingCombatText({ simRef }) {
   );
 }
 
-function Minimap({ snapshot }) {
+function Minimap({ snapshot, arena }) {
   const map = snapshot?.minimap;
   if (!map) return null;
+  const lanePoints = (arena?.laneWaypoints || [])
+    .map(([x, z]) => {
+      const point = worldToMinimap(x, z);
+      return `${point.left},${point.top}`;
+    })
+    .join(' ');
   return (
     <div className="minimap-shell" aria-label="Arena minimap">
       <div className="minimap-topline">
@@ -100,7 +106,30 @@ function Minimap({ snapshot }) {
       <div className="minimap">
         <div className="minimap-enemy-glow" />
         <div className="minimap-ally-glow" />
-        <div className="minimap-lane" />
+        <svg
+          className="minimap-path"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <polyline
+            points={lanePoints}
+            fill="none"
+            stroke="rgba(227, 196, 119, 0.14)"
+            strokeWidth="9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <polyline
+            points={lanePoints}
+            fill="none"
+            stroke="rgba(227, 196, 119, 0.42)"
+            strokeWidth="1.1"
+            strokeDasharray="2 2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
         <div className="minimap-plaza" />
         {map.structures.map((structure) => {
           const pos = worldToMinimap(structure.x, structure.z);
@@ -318,7 +347,7 @@ export default function MobaHud({
         <CoreStatus label="EMBER SHRINE" core={snapshot.cores.enemy} team="enemy" />
       </section>
 
-      <Minimap snapshot={snapshot} />
+      <Minimap snapshot={snapshot} arena={arena} />
 
       {snapshot.announcement && (
         <div key={snapshot.announcement.id} className={`arena-announcement ${snapshot.announcement.tone}`}>

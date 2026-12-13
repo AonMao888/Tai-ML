@@ -52,8 +52,15 @@ function xpNeeded(level) {
 }
 
 export class BattleEngine {
-  constructor({ playerHeroId = 'warrior', onMatchEnd = () => {}, settings = {} } = {}) {
+  constructor({
+    playerHeroId = 'warrior',
+    onMatchEnd = () => {},
+    settings = {},
+    laneWaypoints = LANE_WAYPOINTS,
+  } = {}) {
     this.onMatchEnd = onMatchEnd;
+    this.laneWaypoints =
+      Array.isArray(laneWaypoints) && laneWaypoints.length > 1 ? laneWaypoints : LANE_WAYPOINTS;
     this.time = 0;
     this.paused = false;
     this.ended = false;
@@ -181,7 +188,7 @@ export class BattleEngine {
       rootedUntil: 0,
       retreating: false,
       thinkTimer: 0,
-      botLaneIndex: team === 'ally' ? 0 : LANE_WAYPOINTS.length - 1,
+      botLaneIndex: team === 'ally' ? 0 : this.laneWaypoints.length - 1,
       botMode: 'lane',
       stats: { kills: 0, deaths: 0, assists: 0 },
       attackerHistory: {},
@@ -231,7 +238,7 @@ export class BattleEngine {
       gold: data.gold,
       alive: true,
       targetId: null,
-      laneIndex: team === 'ally' ? 0 : LANE_WAYPOINTS.length - 1,
+      laneIndex: team === 'ally' ? 0 : this.laneWaypoints.length - 1,
       slowedUntil: 0,
       slowFactor: 0,
       stunnedUntil: 0,
@@ -634,15 +641,15 @@ export class BattleEngine {
     }
 
     hero.botMode = 'lane';
-    const laneIndex = clamp(hero.botLaneIndex, 0, LANE_WAYPOINTS.length - 1);
-    const waypoint = LANE_WAYPOINTS[laneIndex];
+    const laneIndex = clamp(hero.botLaneIndex, 0, this.laneWaypoints.length - 1);
+    const waypoint = this.laneWaypoints[laneIndex];
     const dx = waypoint[0] - hero.x;
     const dz = waypoint[1] - hero.z;
     const dist = Math.hypot(dx, dz);
     if (dist < 1.8) {
       hero.botLaneIndex += hero.team === 'ally' ? 1 : -1;
-      if (hero.botLaneIndex < 0 || hero.botLaneIndex >= LANE_WAYPOINTS.length) {
-        hero.botLaneIndex = clamp(hero.botLaneIndex, 0, LANE_WAYPOINTS.length - 1);
+      if (hero.botLaneIndex < 0 || hero.botLaneIndex >= this.laneWaypoints.length) {
+        hero.botLaneIndex = clamp(hero.botLaneIndex, 0, this.laneWaypoints.length - 1);
         const enemyCore = this.structures.find(
           (structure) => structure.team !== hero.team && structure.type === 'core',
         );
@@ -723,15 +730,15 @@ export class BattleEngine {
     }
 
     if (rooted) return;
-    const laneIndex = clamp(minion.laneIndex, 0, LANE_WAYPOINTS.length - 1);
-    const waypoint = LANE_WAYPOINTS[laneIndex];
+    const laneIndex = clamp(minion.laneIndex, 0, this.laneWaypoints.length - 1);
+    const waypoint = this.laneWaypoints[laneIndex];
     const dx = waypoint[0] - minion.x;
     const dz = waypoint[1] - minion.z;
     const dist = Math.hypot(dx, dz);
     if (dist < 1.3) {
       minion.laneIndex += minion.team === 'ally' ? 1 : -1;
-      if (minion.laneIndex < 0 || minion.laneIndex >= LANE_WAYPOINTS.length) {
-        minion.laneIndex = clamp(minion.laneIndex, 0, LANE_WAYPOINTS.length - 1);
+      if (minion.laneIndex < 0 || minion.laneIndex >= this.laneWaypoints.length) {
+        minion.laneIndex = clamp(minion.laneIndex, 0, this.laneWaypoints.length - 1);
         const enemyCore = this.structures.find(
           (structure) => structure.team !== minion.team && structure.type === 'core',
         );
@@ -1446,7 +1453,7 @@ export class BattleEngine {
     hero.respawnTimer = 0;
     hero.attackCooldown = 0;
     hero.retreating = false;
-    hero.botLaneIndex = hero.team === 'ally' ? 0 : LANE_WAYPOINTS.length - 1;
+    hero.botLaneIndex = hero.team === 'ally' ? 0 : this.laneWaypoints.length - 1;
     hero.input.x = 0;
     hero.input.z = 0;
     this.renderVersion += 1;

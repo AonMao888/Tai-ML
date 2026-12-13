@@ -230,6 +230,38 @@ kbd {
   text-transform: uppercase;
 }
 
+.arena-room-quick {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+  background: rgba(8, 18, 16, 0.78);
+}
+
+.arena-room-quick span {
+  color: var(--gold);
+  font-size: 6px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.arena-room-quick select {
+  max-width: 150px;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: 11px;
+  outline: none;
+}
+
+.arena-room-quick select option {
+  background: #0b1715;
+  color: var(--cream);
+}
+
 .showcase-resources {
   display: flex;
   flex-wrap: wrap;
@@ -3067,6 +3099,583 @@ kbd {
   .basic-attack-button {
     width: 52px;
     height: 52px;
+  }
+}
+
+/* Phone-first landscape layout. Rotating a phone gives a wide, short viewport;
+   these rules keep the arena, HUD, and hero picker usable without scrolling. */
+@media (orientation: landscape) and (max-height: 520px) {
+  /* Hero selection */
+  .hero-select-screen {
+    min-height: 100vh;
+    height: 100vh;
+    gap: 6px;
+    padding: 6px 10px;
+  }
+
+  .showcase-topbar {
+    min-height: 34px;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 5px;
+  }
+
+  .showcase-crest {
+    width: 27px;
+    height: 27px;
+    flex-basis: 27px;
+    font-size: 15px;
+  }
+
+  .showcase-identity {
+    gap: 6px;
+  }
+
+  .showcase-identity-copy small {
+    font-size: 5px;
+  }
+
+  .showcase-identity-copy strong {
+    margin-top: 0;
+    font-size: 17px;
+  }
+
+  .showcase-identity-copy em {
+    display: none;
+  }
+
+  .arena-room-quick {
+    display: flex;
+    margin-left: auto;
+    padding: 4px 7px;
+  }
+
+  .arena-room-quick select {
+    max-width: 118px;
+    font-size: 10px;
+  }
+
+  .showcase-resources {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .showcase-resources .resource-chip {
+    display: none;
+  }
+
+  .showcase-resources .resource-sound {
+    display: flex;
+    min-width: 0;
+    padding: 4px 7px;
+  }
+
+  .resource-chip small {
+    font-size: 5px;
+  }
+
+  .resource-chip strong {
+    margin-top: 2px;
+    font-size: 8px;
+  }
+
+  .showcase-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 6px;
+    min-height: 0;
+  }
+
+  .showcase-left-panel {
+    display: none;
+  }
+
+  .showcase-right-panel {
+    height: 100%;
+    padding: 8px;
+    overflow: hidden;
+  }
+
+  .showcase-center {
+    min-height: 0;
+  }
+
+  .showcase-frame {
+    min-height: 0;
+  }
+
+  .showcase-frame-overlay {
+    right: 8px;
+    bottom: 6px;
+    left: 8px;
+  }
+
+  .stage-kicker {
+    font-size: 5px;
+  }
+
+  .stage-role-badge {
+    padding: 3px 6px;
+    font-size: 5px;
+  }
+
+  .stage-arrow {
+    width: 22px;
+    height: 34px;
+    font-size: 20px;
+  }
+
+  .showcase-nameplate {
+    padding-top: 4px;
+  }
+
+  .showcase-nameplate small {
+    font-size: 5px;
+  }
+
+  .showcase-nameplate h2 {
+    font-size: 20px;
+  }
+
+  .showcase-quote {
+    display: none;
+  }
+
+  .showcase-panel-title {
+    padding-bottom: 5px;
+  }
+
+  .showcase-panel-title span {
+    font-size: 6px;
+  }
+
+  .showcase-panel-title strong {
+    font-size: 11px;
+  }
+
+  .guardian-grid {
+    gap: 3px;
+    padding: 5px 0;
+  }
+
+  .guardian-card {
+    min-height: 37px;
+    padding: 3px 4px;
+  }
+
+  .guardian-glyph {
+    width: 20px;
+    height: 20px;
+    flex-basis: 20px;
+    font-size: 11px;
+  }
+
+  .guardian-copy strong {
+    font-size: 8px;
+  }
+
+  .guardian-copy small {
+    font-size: 4px;
+  }
+
+  .guardian-card em {
+    display: none;
+  }
+
+  .kit-panel {
+    padding-top: 5px;
+  }
+
+  .ability-icon-row {
+    gap: 3px;
+    padding: 5px 0;
+  }
+
+  .ability-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .ability-detail {
+    display: none;
+  }
+
+  .showcase-enter-panel {
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  .enter-arena-button.showcase-enter {
+    padding: 7px 10px;
+  }
+
+  .enter-arena-button.showcase-enter span {
+    font-size: 8px;
+  }
+
+  .enter-arena-button.showcase-enter em {
+    font-size: 7px;
+  }
+
+  .showcase-enter-panel > small,
+  .showcase-footer {
+    display: none;
+  }
+
+  /* In-match HUD */
+  .match-topbar {
+    top: 3px;
+    right: 5px;
+    left: 5px;
+    min-height: 32px;
+    gap: 5px;
+    padding: 3px 5px;
+    flex-wrap: nowrap;
+  }
+
+  .brand-lockup {
+    min-width: 0;
+    gap: 4px;
+  }
+
+  .brand-mark {
+    width: 23px;
+    height: 23px;
+    font-size: 12px;
+  }
+
+  .brand-lockup strong {
+    font-size: 10px;
+    letter-spacing: 0.03em;
+  }
+
+  .brand-lockup em,
+  .arena-room-tag {
+    display: none;
+  }
+
+  .match-clock {
+    min-width: 52px;
+    padding: 0 5px;
+  }
+
+  .match-clock span {
+    font-size: 14px;
+  }
+
+  .match-clock small {
+    display: none;
+  }
+
+  .match-scoreline {
+    flex: 1;
+    gap: 3px;
+  }
+
+  .match-scoreline em,
+  .kda-readout {
+    display: none;
+  }
+
+  .match-scoreline > span:not(.kda-readout) {
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
+
+  .topbar-actions {
+    gap: 2px;
+    margin-left: 0;
+  }
+
+  .hud-icon-button {
+    width: 27px;
+    height: 25px;
+    font-size: 10px;
+  }
+
+  .hud-icon-button small {
+    display: none;
+  }
+
+  .objective-strip {
+    top: 40px;
+    width: calc(100vw - 10px);
+    gap: 5px;
+    padding: 3px 6px;
+    border-radius: 5px;
+  }
+
+  .core-status-label {
+    margin-bottom: 2px;
+  }
+
+  .core-status-label span {
+    font-size: 5px;
+  }
+
+  .core-status-label strong,
+  .objective-center {
+    display: none;
+  }
+
+  .core-status-track {
+    height: 3px;
+  }
+
+  .minimap-shell {
+    top: 72px;
+    right: 5px;
+    width: 78px;
+    padding: 3px;
+    border-radius: 5px;
+  }
+
+  .minimap-topline {
+    display: none;
+  }
+
+  .minimap {
+    aspect-ratio: 1 / 1.05;
+  }
+
+  .arena-announcement {
+    top: 72px;
+    left: 5px;
+    max-width: calc(100vw - 100px);
+    padding: 3px 8px;
+    font-size: 7px;
+    white-space: nowrap;
+  }
+
+  .bottom-hud {
+    right: 5px;
+    bottom: 4px;
+    left: 5px;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .skill-dock {
+    order: 1;
+    width: auto;
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 6px;
+  }
+
+  .basic-attack-button {
+    width: 38px;
+    height: 41px;
+    flex: 0 0 38px;
+  }
+
+  .skill-button {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    max-width: 44px;
+    padding: 0;
+  }
+
+  .skill-icon {
+    font-size: 17px;
+  }
+
+  .skill-name,
+  .skill-mana {
+    display: none;
+  }
+
+  .skill-key {
+    top: 2px;
+    left: 3px;
+    font-size: 6px;
+  }
+
+  .skill-hotkey {
+    top: 2px;
+    right: 3px;
+    font-size: 5px;
+  }
+
+  .skill-cooldown b {
+    font-size: 11px;
+  }
+
+  .player-vitals {
+    order: 2;
+    width: auto;
+    min-width: 0;
+    flex: 1;
+    gap: 5px;
+    padding: 4px;
+  }
+
+  .portrait-orb {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+    font-size: 15px;
+  }
+
+  .portrait-orb b {
+    width: 15px;
+    height: 15px;
+    font-size: 6px;
+  }
+
+  .vitals-body {
+    gap: 2px;
+  }
+
+  .vitals-name {
+    display: none;
+  }
+
+  .vital-bar {
+    height: 10px;
+  }
+
+  .vital-bar.mana {
+    height: 7px;
+  }
+
+  .vital-bar b {
+    font-size: 5px;
+  }
+
+  .xp-row {
+    gap: 3px;
+  }
+
+  .level-chip,
+  .gold-chip {
+    font-size: 5px;
+  }
+
+  .match-tips {
+    display: none;
+  }
+
+  .respawn-ring {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 5px;
+  }
+
+  .respawn-ring span {
+    font-size: 24px;
+  }
+
+  .respawn-overlay strong {
+    font-size: 9px;
+  }
+
+  .respawn-overlay p {
+    display: none;
+  }
+
+  .pause-overlay,
+  .match-end-backdrop {
+    padding: 5px;
+  }
+
+  .pause-card {
+    width: min(430px, 100%);
+    max-height: calc(100vh - 10px);
+    padding: 12px 16px;
+    overflow-y: auto;
+  }
+
+  .pause-card h2 {
+    font-size: 22px;
+  }
+
+  .pause-card > p {
+    margin-bottom: 8px;
+  }
+
+  .pause-actions button,
+  .pause-settings button {
+    padding: 6px 10px;
+    font-size: 8px;
+  }
+
+  .pause-controls {
+    gap: 7px;
+    margin-top: 8px;
+    padding-top: 7px;
+  }
+
+  .match-end-modal {
+    width: min(650px, 100%);
+    max-height: calc(100vh - 10px);
+    padding: 12px 18px;
+    overflow-y: auto;
+  }
+
+  .end-banner h2 {
+    font-size: 34px;
+  }
+
+  .end-banner p {
+    display: none;
+  }
+
+  .end-hero-line {
+    margin: 7px 0 6px;
+    padding: 6px;
+  }
+
+  .end-stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .end-stats-grid > div {
+    padding: 6px 7px;
+  }
+
+  .end-stats-grid span {
+    font-size: 5px;
+  }
+
+  .end-stats-grid strong {
+    font-size: 11px;
+  }
+
+  .end-record-line {
+    margin: 6px 0 8px;
+  }
+
+  .end-actions button {
+    min-width: 100px;
+    padding: 7px 12px;
+    font-size: 8px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 650px) {
+  .showcase-layout {
+    grid-template-columns: minmax(0, 1fr) 215px;
+  }
+
+  .showcase-right-panel {
+    padding: 6px;
+  }
+
+  .guardian-card {
+    min-height: 34px;
+  }
+
+  .ability-icon {
+    width: 28px;
+    height: 28px;
   }
 }
 
