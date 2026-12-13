@@ -1,70 +1,220 @@
-# Getting Started with Create React App
+# Shan Arena: Heritage Clash
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A complete, playable 3D mini-MOBA built with **React**, **Three.js**, and
+**React Three Fiber**. Choose one of four Shan-inspired heroes, march a single
+ancestral lane with minion waves, fight AI guardians, and break the enemy
+Ancestor Shrine before yours falls.
 
-## Available Scripts
+No login, account, or backend is required. Hero preference, match history, and
+audio/camera settings persist in `localStorage`.
 
-In the project directory, you can run:
+## Tech Stack
 
-### `npm start`
+- React 19
+- Three.js
+- `@react-three/fiber`
+- `@react-three/drei` (`useGLTF`, `useAnimations`, `Billboard`)
+- Plain CSS (no Tailwind or other utility framework)
+- Web Audio API for all sound effects
+- Create React App tooling
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Run It
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm install
+npm start
+```
 
-### `npm test`
+Open <http://localhost:3000>.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+If you are adding the 3D stack to a fresh React project:
 
-### `npm run build`
+```bash
+npm install three @react-three/fiber @react-three/drei
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Production build:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm run build
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## How to Play
 
-### `npm run eject`
+| Input | Action |
+| --- | --- |
+| `WASD` / Arrow keys | Move |
+| Click ground | Move to point (3D target ring appears) |
+| Click enemy | Target hero, minion, or shrine |
+| `J` / `Space` | Basic attack / confirm target |
+| `1` / `Q` | Skill 1 |
+| `2` / `F` | Skill 2 (W remains movement) |
+| `3` / `E` | Skill 3 |
+| `4` / `R` | Ultimate |
+| `C` | Toggle tactical / close camera |
+| Mouse wheel | Zoom within constrained range |
+| `Esc` / `P` | Pause |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Target an enemy and your hero automatically uses basic attacks when in range.
+Clicking the ground clears the current target. Skill buttons in the HUD are
+clickable and show live cooldowns, mana costs, and hover range rings.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Destroy the **Ember Ancestor Shrine** at the enemy base to win. Protect the
+**Dawn Ancestor Shrine** behind you. Keeper shrines and lane minions contest the
+path. Enemy and allied guardian bots will push, use abilities, and retreat home
+when wounded or when their shrine is threatened.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Arena Rooms
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Choose a room in the left profile column before entering a match:
 
-## Learn More
+- **Ordinary Forest** - a quiet woodland clearing
+- **Vast Forest** - dense, towering trees and drifting fireflies
+- **Within the City** - lantern-lit stone streets and tiled roofs
+- **Ancient Roman Site** - marble columns, arches, cypress trees, and ruins
+- **Ancient Shan Court** - the original tiered-shrine heritage arena
+- **Lake & Bridge Forest** - misty water, reeds, willows, and an arched bridge
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Each room changes the environment, palette, lighting, fog, and decorative set
+dressing. Lane layout, collision, shrines, minions, and hero balance stay
+consistent. The selected room is remembered in `localStorage`.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Project Structure
 
-### Code Splitting
+```text
+src/
+  App.jsx                         top-level HERO_SELECT -> IN_MATCH -> MATCH_END flow
+  data/
+    heroesData.js                 hero stats, lore, colors, and four abilities each
+    arenaConfig.js                lane, shrines, minion/bot/camera tuning, obstacles
+    arenaThemes.js                six selectable room palettes and environment sets
+  game/
+    battleEngine.js               framework-free real-time simulation and AI
+  components/
+    three/
+      ModelAsset.jsx              optional GLB loader + procedural 3D fallbacks
+      ArenaEnvironment3D.jsx      Shan arena terrain, gates, banners, lighting, rings
+      BattleSimulation3D.jsx      R3F canvas, useFrame loop, camera, FX pools
+    ui/
+      HeroSelectModal.jsx         no-login hero picker and 3D hero showcase
+      MobaHud.jsx                 HP/mana, skills, minimap, floating combat text
+      MatchEndModal.jsx           victory/defeat summary and replay actions
+  styles/
+    moba.css                      complete plain-CSS interface
+  utils/
+    storage.js                    localStorage persistence and reset
+    soundEffects.js               custom audio loader + Web Audio fallback
+    modelRegistry.js              discovers GLB/GLTF files in src/assets/models
+  assets/
+    models/                       custom GLB/GLTF hero, minion, and shrine art
+public/
+  assets/
+    sound/                        replaceable WAV/MP3/OGG effects + manifest.json
+scripts/
+  generate-sfx.js                 regenerates the included synthesized WAVs
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Custom `.glb` Models
 
-### Analyzing the Bundle Size
+The game is fully playable with zero model files. It automatically renders
+procedural animated meshes for heroes, minions, and shrines.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+To use your own art, place GLB/GLTF files in `src/assets/models/`. Recommended
+names:
 
-### Making a Progressive Web App
+```text
+src/assets/models/
+  aik_zay.glb        Aik Hkam
+  nang_kham.glb      Nang Kham
+  sai_zay.glb        Sai Mwe (sai_mwe.glb also works)
+  nang_seng.glb      Nang Seng
+  minion.glb         all lane minions
+  shrine.glb         cores and keeper shrines
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+The loader:
 
-### Advanced Configuration
+- discovers bundled files through Webpack `require.context`,
+- uses them in gameplay for heroes, minions, and shrines,
+- uses `useGLTF` and `useAnimations`,
+- clones the loaded scene for each instance,
+- auto-fits the model to a sensible height and places its feet near Y=0,
+- plays an `Idle` / `Walk` clip when one exists,
+- falls back to the procedural model if no matching file exists or a model is malformed.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Restart the development server after adding a model. A detailed note also lives
+at `src/assets/models/README.md`. Keep models small and prefer embedded textures
+for a zero-config drop-in.
 
-### Deployment
+## Custom Sound Effects
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+The game loads replaceable audio from `public/assets/sound/` using
+`manifest.json`. Drop in a WAV, MP3, OGG, or other browser-decodable file, point
+the matching key at it, and refresh:
 
-### `npm run build` fails to minify
+```json
+{
+  "hit": "my-metal-hit.wav",
+  "victory": "my-victory-theme.ogg"
+}
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Manifest keys include `click`, `hit`, `skill`, `ultimate`, `shrineAlert`,
+`shrineBreak`, `victory`, `defeat`, `levelUp`, and `waveHorn`. Missing entries
+or files fall back to the built-in Web Audio synthesizer. See
+`public/assets/sound/README.md` for details. The included WAVs can be regenerated
+with `node scripts/generate-sfx.js`.
+
+## Balance and Tuning
+
+### Heroes
+
+Edit `src/data/heroesData.js`:
+
+- `base.maxHp`, `base.maxMana`, `base.hpRegen`, `base.manaRegen`
+- `base.moveSpeed`, `base.attackRange`, `base.attackDamage`, `base.attackCooldown`
+- `attackType` (`melee` or `projectile`) and `projectileSpeed`
+- each skill's `cooldown`, `manaCost`, `damage`, `heal`, `radius`, `range`,
+  `speed`, `shield`, `stun`, `root`, `slow`, and `duration`
+
+Skill damage and healing also receive a small per-level scale in
+`battleEngine.js` (`0.055` per level). Hero level gains add HP, mana, and attack
+damage there as well.
+
+### Arena, Minions, Bots, Camera
+
+Edit `src/data/arenaConfig.js`:
+
+- `STRUCTURES` for shrine HP, attack range/damage/cooldown, and positions
+- `MINION_RULES` for wave interval, unit stats, siege cadence, and per-team cap
+- `BOT_RULES` for aggro, retreat thresholds, defense range, and respawn time
+- `HERO_RULES` for respawn timing, XP curve, and base regeneration
+- `CAMERA_RULES` for zoom limits, camera offsets, and follow damping
+- `LANE_WAYPOINTS` for the shared minion path
+- `DECORATIONS` / `ARENA_OBSTACLES` for the Shan environment and collision cover
+
+The engine clamps simulation cost by pooling projectiles/effects on the render
+side, updating HUD/minimap snapshots at roughly 8 Hz, and keeping all per-frame
+entity updates inside `useFrame` with mutable state rather than React
+`setState`.
+
+## Persistence and Reset
+
+Saved under the `shanArena.v1.*` keys:
+
+- selected hero and selected arena room
+- audio muted / camera zoom / camera mode / hints
+- match history, wins/losses, best kills, favorite hero
+
+Use **Reset progress** on the hero-selection screen to clear match history and
+hero preference. Audio and camera settings are preserved unless all storage is
+removed manually.
+
+## Tests
+
+The simulation has a headless sanity test (several minutes of AI self-play and
+every hero kit cast):
+
+```bash
+npm test -- --watchAll=false
+```

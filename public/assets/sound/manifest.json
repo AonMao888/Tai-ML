@@ -1,0 +1,12 @@
+{
+  "click": "click.wav",
+  "hit": "hit.wav",
+  "skill": "skill.wav",
+  "ultimate": "ultimate.wav",
+  "shrineAlert": "shrine-alert.wav",
+  "shrineBreak": "shrine-break.wav",
+  "victory": "victory.wav",
+  "defeat": "defeat.wav",
+  "levelUp": "level-up.wav",
+  "waveHorn": "wave-horn.wav"
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Shan Arena shrine mark">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#1d3b34"/>
+      <stop offset="100%" stop-color="#07110f"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7e3a9"/>
+      <stop offset="55%" stop-color="#e3c477"/>
+      <stop offset="100%" stop-color="#9e7d3c"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#83f3dd"/>
+      <stop offset="100%" stop-color="#1f756a"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="50" fill="none" stroke="#e3c477" stroke-opacity=".35"/>
+  <path d="M64 17 83 43 64 63 45 43Z" fill="url(#gold)"/>
+  <path d="M64 28 75 43 64 54 53 43Z" fill="#182d28"/>
+  <path d="M30 66 64 46 98 66 88 73 64 60 40 73Z" fill="url(#gold)"/>
+  <path d="M27 78 64 56 101 78 91 86 64 72 37 86Z" fill="#2a665e"/>
+  <path d="M22 92 64 68 106 92 96 101 64 85 32 101Z" fill="url(#gold)"/>
+  <rect x="39" y="97" width="50" height="8" rx="2" fill="#665f50"/>
+  <rect x="47" y="104" width="34" height="7" rx="2" fill="#45473e"/>
+  <circle cx="64" cy="76" r="8" fill="url(#teal)"/>
+  <circle cx="64" cy="76" r="13" fill="none" stroke="#83f3dd" stroke-opacity=".55"/>
+</svg>
